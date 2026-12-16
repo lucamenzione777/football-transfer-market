@@ -2,25 +2,36 @@
 
 ## Descrizione del progetto
 
-Il presente notebook documenta la prima fase del progetto di tesi dedicato all'analisi del mercato dei trasferimenti calcistici attraverso la costruzione di un grafo temporale eterogeneo.
+Il presente progetto documenta le attività di acquisizione, integrazione, analisi e preparazione dei dati per una tesi dedicata allo studio del mercato dei trasferimenti calcistici attraverso la costruzione di una rappresentazione temporale eterogenea.
 
-L'obiettivo di questa fase è acquisire, analizzare e preparare i dati Transfermarkt, definendo una base informativa coerente da utilizzare nelle successive fasi di costruzione del grafo e di analisi.
+L'obiettivo è costruire una base informativa coerente a partire da diverse fonti, integrando le informazioni relative ai trasferimenti e alle caratteristiche dei calciatori con i dati sulle loro prestazioni sportive.
 
-## Fonte dei dati
+La preparazione dei dati è organizzata in due fasi principali: la prima riguarda l'acquisizione e la pulizia dei dati Transfermarkt, mentre la seconda integra le informazioni sulle prestazioni provenienti da Understat.
 
-Il dataset principale utilizzato è:
+## Fonti dei dati
 
-- **Football Data from Transfermarkt**
-- Autore: David Cariboo (`dcariboo`)
-- Piattaforma: Kaggle
-- Versione utilizzata: 679
-- Link: https://www.kaggle.com/datasets/davidcariboo/player-scores/versions/679
+### Transfermarkt
+
+- **Dataset:** Football Data from Transfermarkt
+- **Autore:** David Cariboo (`dcariboo`)
+- **Piattaforma:** Kaggle
+- **Versione utilizzata:** 679
+- **Link:** https://www.kaggle.com/datasets/davidcariboo/player-scores/versions/679
 
 La versione è indicata per rendere identificabile la fonte utilizzata nell'analisi.
 
-Il notebook utilizza le informazioni relative a trasferimenti, calciatori, società, valutazioni di mercato, presenze e partite.
+Il dataset contiene informazioni relative a trasferimenti, calciatori, società, valutazioni di mercato, presenze e partite.
 
-## Contenuto del notebook
+### Understat
+
+- **Dataset:** Soccer Data of Teams, Players and Shots (2018–2023)
+- **Autore:** `arkadiuszkaros`
+- **Piattaforma:** Kaggle
+- **Link:** https://www.kaggle.com/datasets/arkadiuszkaros/soccer-data-of-teams-players-and-shots-2018-2023
+
+La fonte viene utilizzata per integrare le informazioni Transfermarkt con le statistiche relative alle prestazioni sportive dei calciatori. Il periodo effettivamente utilizzato nella pipeline è 2018–2022.
+
+## Contenuto del notebook Phase 0
 
 Le elaborazioni sono organizzate nelle seguenti fasi:
 
@@ -32,7 +43,23 @@ Le elaborazioni sono organizzate nelle seguenti fasi:
 6. **Controlli di qualità e validazione:** verifiche strutturali, controlli di copertura e validazione manuale del riconoscimento dei prestiti.
 7. **Esportazione:** salvataggio delle tabelle e delle strutture dati prodotte per le fasi successive.
 
+## Contenuto del notebook Phase 1
+
+La seconda fase integra i dati Transfermarkt preparati nella Fase 0 con le informazioni sulle prestazioni sportive provenienti da Understat.
+
+Le elaborazioni sono organizzate nelle seguenti fasi:
+
+1. **Setup e caricamento degli input:** importazione della configurazione e dei dataset prodotti nella Fase 0, insieme ai dati Understat.
+2. **Crosswalk delle squadre:** normalizzazione e abbinamento delle identificazioni delle società tra le due fonti.
+3. **Crosswalk dei giocatori:** identificazione delle corrispondenze tra i calciatori Transfermarkt e Understat, attraverso procedure automatiche e decisioni manuali verificate.
+4. **Costruzione delle prestazioni per giocatore-stagione:** aggregazione delle statistiche sportive e calcolo delle metriche per 90 minuti.
+5. **Costruzione della tabella ibrida:** integrazione delle informazioni Transfermarkt e Understat a livello di giocatore e stagione, mantenendo distinti i casi di mancata osservazione e di mancato abbinamento.
+6. **Costruzione degli eventi di trasferimento:** associazione delle informazioni sulle prestazioni precedenti e successive ai trasferimenti verso i cinque principali campionati europei.
+7. **Controlli di integrità ed esportazione:** verifiche sulle corrispondenze tra le fonti, sulla coerenza delle tabelle e sulla qualità dei dati prodotti.
+
 ## Input necessari
+
+### Phase 0
 
 Per eseguire il notebook sono necessari:
 
@@ -41,22 +68,35 @@ Per eseguire il notebook sono necessari:
 
 Il secondo file è un supporto specifico alla procedura di validazione e non fa parte del dataset originale Transfermarkt.
 
+### Phase 1
+
+Per eseguire il notebook sono necessari:
+
+- I dataset e i file di configurazione esportati dalla Fase 0.
+- I dati Understat provenienti dal dataset Kaggle indicato nella sezione precedente.
+- I file di supporto necessari alle procedure di abbinamento e validazione delle identificazioni dei calciatori e delle squadre.
+
+I file prodotti dalla Fase 0 costituiscono la base di ingresso della Fase 1.
+
 ## Ambiente di esecuzione
 
-Il notebook è stato sviluppato nell'ambiente Kaggle Notebooks.
+I notebook sono stati sviluppati nell'ambiente Kaggle Notebooks.
 
 Per riprodurre le elaborazioni su Kaggle è necessario:
 
 1. Accedere alla piattaforma con un account personale.
 2. Aprire una copia del notebook.
-3. Collegare gli input indicati nella sezione precedente tramite il pannello **Add Input**.
+3. Collegare gli input indicati nelle rispettive sezioni tramite il pannello **Add Input**.
 4. Verificare che i percorsi dei file corrispondano a quelli utilizzati nel codice.
-5. Eseguire le celle nell'ordine in cui sono presentate.
+5. Per la Fase 1, rendere disponibili anche gli output prodotti dalla Fase 0.
+6. Eseguire le celle nell'ordine in cui sono presentate.
 
 Le celle contengono commenti e spiegazioni relativi alle principali scelte metodologiche e ai controlli effettuati.
 
 ## Nota sull'ambito
 
-Questo notebook riguarda esclusivamente la preparazione e l'analisi dei dati Transfermarkt (Fase 0).
+I notebook documentano le prime due fasi di preparazione e integrazione dei dati del progetto.
 
-L'integrazione con i dati sulle prestazioni dei calciatori provenienti da Understat e la successiva costruzione del grafo temporale sono sviluppate nelle fasi successive del progetto.
+La Fase 0 riguarda la preparazione e l'analisi dei dati Transfermarkt. La Fase 1 integra tali informazioni con le statistiche sportive Understat e produce le tabelle utilizzate nelle successive analisi.
+
+La progettazione della rappresentazione temporale eterogenea e le successive attività di modellazione sono sviluppate nelle fasi successive del progetto.
